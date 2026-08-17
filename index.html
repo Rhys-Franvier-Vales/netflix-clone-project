@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Clone — Unlimited movies, TV shows and more</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="landing-header">
+      <div class="nf-logo">NETFLIX</div>
+      <a href="signin.html" class="btn btn-primary">Sign In</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="landing-hero">
+      <div class="hero-content">
+        <h1>Unlimited movies, TV shows and more</h1>
+        <p class="lead">Starts at ₹149. Cancel at any time.</p>
+        <p>
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="email-cta">
+          <form class="email-form" id="emailForm">
+            <input
+              type="email"
+              id="landingEmail"
+              placeholder="Email address"
+              required
+              autocomplete="email"
+            />
+            <button type="submit" class="btn btn-primary">
+              Get Started &rsaquo;
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="landing-divider"></div>
+
+    <!-- Feature sections -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="text">
+          <h2>Enjoy on your TV</h2>
+          <p>
+            Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray
+            players and more.
+          </p>
+        </div>
+        <div class="visual">
+          <div class="visual-card">
+            <img
+              src="https://www.onlycast.tv/wp-content/uploads/2025/01/man-eats-popcorn-watches-netflix.webp"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="landing-divider"></div>
+
+    <section class="landing-section reverse">
+      <div class="container">
+        <div class="text">
+          <h2>Download your shows to watch offline</h2>
+          <p>Save your favorites easily and always have something to watch.</p>
+        </div>
+        <div class="visual">
+          <div class="visual-card">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="landing-divider"></div>
+
+    <section class="landing-section">
+      <div class="container">
+        <div class="text">
+          <h2>Watch everywhere</h2>
+          <p>
+            Stream unlimited movies and TV shows on your phone, tablet, laptop
+            and TV.
+          </p>
+        </div>
+        <div class="visual">
+          <div class="visual-card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg6K578ISjbr377LnZpjJb472nyR3maJGEFw8N0v9tdA&s=10"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="landing-divider"></div>
+
+    <section class="landing-section reverse">
+      <div class="container">
+        <div class="text">
+          <h2>Create profiles for kids</h2>
+          <p>
+            Send kids on adventures with their favorite characters in a space
+            made just for them.
+          </p>
+        </div>
+        <div class="visual">
+          <div class="visual-card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgq5pS1G8zLFw-FSamgPaA5GyJex6-OuKtvyW-9EGEew&s=10"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="landing-faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What is Netflix?
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Streaming Platform with Movies, TV shows and much more.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How much does it cost?
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Watch on any device for one flat, membership fee. Plans range from
+              ₹149 to ₹649 a month.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Where can I watch?
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Watch anywhere, anytime, on any device — laptop, tablet or phone.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How do I cancel?
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Cancel whenever you would like to do so.</p>
+          </div>
+        </div>
+
+        <div class="email-cta" style="margin-top: 30px">
+          <p>
+            Ready to watch? Enter your email to create or restart your
+            membership.
+          </p>
+          <form class="email-form" id="emailForm2">
+            <input
+              type="email"
+              id="landingEmail2"
+              placeholder="Email address"
+              required
+              autocomplete="email"
+            />
+            <button type="submit" class="btn btn-primary">
+              Get Started &rsaquo;
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="container">
+        <p>Questions? Call 000-111-2223</p>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Account</a></li>
+          <li><a href="#">Media Centre</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">Ways to Watch</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Corporate Information</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      // FAQ accordion
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        item.querySelector(".faq-question").addEventListener("click", () => {
+          const wasOpen = item.classList.contains("open");
+          document
+            .querySelectorAll(".faq-item")
+            .forEach((i) => i.classList.remove("open"));
+          if (!wasOpen) item.classList.add("open");
+        });
+      });
+
+      // Email CTA -> pass email to sign up page
+      function goToSignup(e) {
+        e.preventDefault();
+        const email = e.target
+          .querySelector('input[type="email"]')
+          .value.trim();
+        const url = email
+          ? `signup.html?email=${encodeURIComponent(email)}`
+          : "signup.html";
+        window.location.href = url;
+      }
+      document
+        .getElementById("emailForm")
+        .addEventListener("submit", goToSignup);
+      document
+        .getElementById("emailForm2")
+        .addEventListener("submit", goToSignup);
+    </script>
+  </body>
+</html>

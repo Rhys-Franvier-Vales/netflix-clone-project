@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Netflix Clone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="profile">
+
+<!-- Navbar -->
+<nav class="app-navbar scrolled" id="appNavbar">
+  <div class="nav-left">
+    <a href="browse.html" class="nf-logo" style="font-size:22px;">NETFLIX</a>
+    <ul class="nav-links">
+      <li><a href="browse.html">Home</a></li>
+      <li><a href="mylist.html">My List</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <div class="profile-menu" id="profileMenu">
+      <button class="profile-trigger">
+        <div class="avatar" data-user-avatar style="display:flex;align-items:center;justify-content:center;font-weight:700;"></div>
+        <span class="caret">&#9660;</span>
+      </button>
+      <div class="profile-dropdown">
+        <a href="profile.html">&#128100; Profile</a>
+        <a href="mylist.html">&#128218; My List</a>
+        <hr>
+        <button id="logoutBtn">Sign out of Netflix</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="profile-page">
+  <h1>Account</h1>
+
+  <div class="profile-card">
+    <div class="profile-avatar-lg" id="bigAvatar"></div>
+    <div class="profile-info">
+      <div class="name" data-user-name></div>
+      <div class="email" id="profileEmail"></div>
+    </div>
+  </div>
+
+  <!-- Choose avatar color -->
+  <div class="settings-row">
+    <div class="label">Avatar</div>
+    <div class="value">
+      <div class="avatar-picker" id="avatarPicker"></div>
+    </div>
+  </div>
+
+  <!-- Edit name -->
+  <div class="settings-row">
+    <div class="label">Name</div>
+    <div class="value">
+      <form class="inline-form" id="nameForm">
+        <input type="text" id="nameInput" required minlength="2">
+        <button class="btn btn-secondary" type="submit">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change password -->
+  <div class="settings-row">
+    <div class="label">Password</div>
+    <div class="value">
+      <form class="inline-form" id="passwordForm">
+        <input type="password" id="currentPassword" placeholder="Current password" required autocomplete="current-password">
+        <input type="password" id="newPasswordProfile" placeholder="New password" required minlength="6" autocomplete="new-password">
+        <button class="btn btn-secondary" type="submit">Change Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Plan -->
+  <div class="settings-row">
+    <div class="label">Plan</div>
+    <div class="value">
+      <div class="plan-badge">
+        <div class="plan-name" id="planName">Premium</div>
+        <div style="font-size:13px; color:#b3b3b3; margin-top:4px;">Ultra HD · Demo plan, no real billing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My List count -->
+  <div class="settings-row">
+    <div class="label">My List</div>
+    <div class="value" id="myListCount">0 titles saved — <a href="mylist.html" style="text-decoration:underline;">view list</a></div>
+  </div>
+
+  <!-- Sign out -->
+  <div class="settings-row">
+    <div class="label">Session</div>
+    <div class="value">
+      <button class="btn btn-primary" id="signOutBtn">Sign out of Netflix</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/movies.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    requireAuth();
+    initNavbar();
+
+    const AVATAR_COLORS = ["#e50914", "#0071eb", "#2e7d32", "#ff8c00", "#8a2be2", "#00897b"];
+    let user = currentUser();
+
+    function paintProfile() {
+      user = currentUser();
+      document.getElementById("bigAvatar").style.background = user.avatarColor;
+      document.getElementById("bigAvatar").textContent = user.avatarInitial;
+      document.getElementById("profileEmail").textContent = user.email;
+      document.getElementById("nameInput").value = user.name;
+      document.getElementById("planName").textContent = user.plan || "Premium";
+      document.getElementById("myListCount").innerHTML =
+        `${(user.myList || []).length} titles saved — <a href="mylist.html" style="text-decoration:underline;">view list</a>`;
+
+      const picker = document.getElementById("avatarPicker");
+      picker.innerHTML = "";
+      AVATAR_COLORS.forEach((color) => {
+        const div = document.createElement("div");
+        div.className = "avatar-choice" + (user.avatarColor === color ? " selected" : "");
+        div.style.background = color;
+        div.textContent = user.avatarInitial;
+        div.addEventListener("click", () => {
+          updateCurrentUser({ avatarColor: color });
+          paintProfile();
+          initNavbar();
+          showToast("Avatar updated");
+        });
+        picker.appendChild(div);
+      });
+    }
+
+    paintProfile();
+
+    document.getElementById("nameForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("nameInput").value.trim();
+      if (name.length < 2) return;
+      updateCurrentUser({ name, avatarInitial: name[0].toUpperCase() });
+      paintProfile();
+      initNavbar();
+      showToast("Name updated");
+    });
+
+    document.getElementById("passwordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById("currentPassword").value;
+      const newPassword = document.getElementById("newPasswordProfile").value;
+      const result = changePassword({ currentPassword, newPassword });
+      if (!result.ok) {
+        showToast(result.error, "error");
+        return;
+      }
+      document.getElementById("passwordForm").reset();
+      showToast("Password changed successfully");
+    });
+
+    document.getElementById("signOutBtn").addEventListener("click", logoutUser);
+  });
+</script>
+</body>
+</html>

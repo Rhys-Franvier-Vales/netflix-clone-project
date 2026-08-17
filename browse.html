@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse — Netflix Clone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="browse">
+
+<!-- Navbar -->
+<nav class="app-navbar" id="appNavbar">
+  <div class="nav-left">
+    <a href="browse.html" class="nf-logo" style="font-size:22px;">NETFLIX</a>
+    <ul class="nav-links">
+      <li><a href="browse.html">Home</a></li>
+      <li><a href="mylist.html">My List</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search" id="navSearch">
+      <button id="navSearchBtn" aria-label="Search">&#128269;</button>
+      <input type="text" id="navSearchInput" placeholder="Titles, genres…" aria-label="Search titles">
+    </div>
+    <div class="profile-menu" id="profileMenu">
+      <button class="profile-trigger">
+        <div class="avatar" data-user-avatar style="display:flex;align-items:center;justify-content:center;font-weight:700;"></div>
+        <span class="caret">&#9660;</span>
+      </button>
+      <div class="profile-dropdown">
+        <a href="profile.html">&#128100; Profile</a>
+        <a href="mylist.html">&#128218; My List</a>
+        <hr>
+        <button id="logoutBtn">Sign out of Netflix</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Browse view (rows) -->
+<div id="browseView">
+  <section class="browse-hero">
+    <div class="hero-info">
+      <span class="hero-badge">FEATURED TITLE</span>
+      <h1 id="heroTitle">Loading…</h1>
+      <div class="meta">
+        <span class="tag" id="heroRating">—</span>
+        <span id="heroYear">—</span>
+      </div>
+      <p id="heroDesc"></p>
+      <div class="hero-actions">
+        <button class="btn btn-white" id="heroPlayBtn">&#9654; Play</button>
+        <button class="btn btn-secondary" id="heroInfoBtn">&#8505; More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="rows-wrap" id="rowsWrap"></div>
+</div>
+
+<!-- Search results view -->
+<div id="searchView" style="display:none;">
+  <h1 id="searchHeading" style="padding: 110px 4% 0; font-size: 22px;"></h1>
+  <div class="search-grid" id="searchGrid" style="padding-top:20px;"></div>
+  <div class="empty-state" id="searchEmpty" style="display:none;">
+    <h2>No matches found</h2>
+    <p>Try searching for a different title, or head back to <a href="browse.html">Home</a>.</p>
+  </div>
+</div>
+
+<!-- Movie detail modal -->
+<div class="modal-backdrop" id="movieModal">
+  <div class="modal-box">
+    <div class="modal-img-wrap">
+      <img src="" alt="">
+      <button class="modal-close" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h2></h2>
+      <div class="modal-meta">
+        <span class="tag modal-rating"></span>
+        <span class="modal-year"></span>
+      </div>
+      <p class="desc modal-desc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-white modal-list-btn">+ My List</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/movies.js"></script>
+<script src="js/app.js"></script>
+<script src="js/browse.js"></script>
+</body>
+</html>

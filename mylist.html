@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My List — Netflix Clone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="mylist">
+
+<!-- Navbar -->
+<nav class="app-navbar scrolled" id="appNavbar">
+  <div class="nav-left">
+    <a href="browse.html" class="nf-logo" style="font-size:22px;">NETFLIX</a>
+    <ul class="nav-links">
+      <li><a href="browse.html">Home</a></li>
+      <li><a href="mylist.html" class="active">My List</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search" id="navSearch">
+      <button id="navSearchBtn" aria-label="Search">&#128269;</button>
+      <input type="text" id="navSearchInput" placeholder="Titles, genres…" aria-label="Search titles">
+    </div>
+    <div class="profile-menu" id="profileMenu">
+      <button class="profile-trigger">
+        <div class="avatar" data-user-avatar style="display:flex;align-items:center;justify-content:center;font-weight:700;"></div>
+        <span class="caret">&#9660;</span>
+      </button>
+      <div class="profile-dropdown">
+        <a href="profile.html">&#128100; Profile</a>
+        <a href="mylist.html">&#128218; My List</a>
+        <hr>
+        <button id="logoutBtn">Sign out of Netflix</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<h1 style="padding: 110px 4% 0; font-size: 26px;">My List</h1>
+<div class="search-grid" id="myListGrid" style="padding-top:20px;"></div>
+
+<div class="empty-state" id="myListEmpty" style="display:none;">
+  <h2>Your list is empty</h2>
+  <p>Add movies and shows by clicking the <strong>+</strong> icon while browsing. <a href="browse.html">Browse titles &rarr;</a></p>
+</div>
+
+<!-- Movie detail modal -->
+<div class="modal-backdrop" id="movieModal">
+  <div class="modal-box">
+    <div class="modal-img-wrap">
+      <img src="" alt="">
+      <button class="modal-close" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h2></h2>
+      <div class="modal-meta">
+        <span class="tag modal-rating"></span>
+        <span class="modal-year"></span>
+      </div>
+      <p class="desc modal-desc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-white modal-list-btn">+ My List</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/movies.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    requireAuth();
+    initNavbar();
+    initModal();
+
+    const user = currentUser();
+    const myMovies = ALL_MOVIES.filter((m) => (user.myList || []).includes(m.id));
+    const grid = document.getElementById("myListGrid");
+    const empty = document.getElementById("myListEmpty");
+
+    if (myMovies.length === 0) {
+      empty.style.display = "block";
+    } else {
+      grid.innerHTML = myMovies.map(cardHTML).join("");
+      attachCardEvents(grid);
+    }
+  });
+</script>
+</body>
+</html>
